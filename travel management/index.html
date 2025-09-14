@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Management System - Your Gateway to Perfect Travel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+        <div class="nav-logo">
+            <div class="logo-placeholder">✈️</div>
+            <span class="logo-text">TravelPro</span>
+        </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#white-label" class="nav-link">White Label</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#pricing" class="nav-link">Pricing</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact Us</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-video">
+            <video autoplay muted loop playsinline class="hero-video-bg">
+                <source src="videos/airplane-hero.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Your Gateway to Perfect Travel</h1>
+            <p class="hero-subtitle">Book hotels, flights, and create unforgettable memories with our comprehensive travel management system</p>
+            <div class="hero-buttons">
+                <a href="#hotel-booking" class="btn btn-primary">Book Hotel</a>
+                <a href="#flight-booking" class="btn btn-secondary">Book Flight</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Online Reservation Section -->
+    <section class="why-choose">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Online Reservation?</h2>
+                <p>Experience the convenience and benefits of our modern booking platform</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Availability</h3>
+                    <p>Book anytime, anywhere with our round-the-clock service</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Best Price Guarantee</h3>
+                    <p>We ensure you get the best deals and competitive pricing</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Booking</h3>
+                    <p>Your personal and payment information is always protected</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Our dedicated support team is always ready to help you</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotel Booking Section -->
+    <section id="hotel-booking" class="booking-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hotel Booking</h2>
+                <p>Find and book the perfect accommodation for your stay</p>
+            </div>
+            <div class="booking-form-container">
+                <form class="booking-form" id="hotel-search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hotel-location">Destination</label>
+                            <input type="text" id="hotel-location" name="location" placeholder="Where are you going?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="check-in">Check-in</label>
+                            <input type="date" id="check-in" name="check_in" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="check-out">Check-out</label>
+                            <input type="date" id="check-out" name="check_out" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Guests</label>
+                            <select id="guests" name="guests">
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4+ Guests</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">Search Hotels</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="hotels-grid" id="hotels-results">
+                <!-- Hotel results will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Flight Booking Section -->
+    <section id="flight-booking" class="booking-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Flight Reservation System</h2>
+                <p>Book your flights with ease and convenience</p>
+            </div>
+            <div class="booking-form-container">
+                <form class="booking-form" id="flight-search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="departure">From</label>
+                            <input type="text" id="departure" name="departure" placeholder="Departure city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="arrival">To</label>
+                            <input type="text" id="arrival" name="arrival" placeholder="Arrival city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="departure-date">Departure Date</label>
+                            <input type="date" id="departure-date" name="departure_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="passengers">Passengers</label>
+                            <select id="passengers" name="passengers">
+                                <option value="1">1 Passenger</option>
+                                <option value="2">2 Passengers</option>
+                                <option value="3">3 Passengers</option>
+                                <option value="4">4+ Passengers</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">Search Flights</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="flights-grid" id="flights-results">
+                <!-- Flight results will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Us</h2>
+                    <p>We are a leading travel management company dedicated to providing exceptional booking experiences for hotels and flights. Our platform combines cutting-edge technology with personalized service to make your travel planning seamless and enjoyable.</p>
+                    <p>With years of experience in the travel industry, we understand the importance of reliable, secure, and user-friendly booking systems. Our team is committed to delivering the best possible service to both individual travelers and business clients.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3>10K+</h3>
+                            <p>Happy Customers</p>
+                        </div>
+                        <div class="stat">
+                            <h3>500+</h3>
+                            <p>Partner Hotels</p>
+                        </div>
+                        <div class="stat">
+                            <h3>50+</h3>
+                            <p>Airline Partners</p>
+                        </div>
+                        <div class="stat">
+                            <h3>24/7</h3>
+                            <p>Customer Support</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-placeholder">
+                        <i class="fas fa-building"></i>
+                        <h3>About TravelPro</h3>
+                        <p>Your trusted travel partner</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- White Label Section -->
+    <section id="white-label" class="white-label-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>White Label Solutions</h2>
+                <p>Customize our platform for your business needs</p>
+            </div>
+            <div class="white-label-content">
+                <div class="white-label-image">
+                    <div class="demo-placeholder">
+                        <i class="fas fa-desktop"></i>
+                        <h3>White Label Solution</h3>
+                        <p>Customize your platform</p>
+                    </div>
+                </div>
+                <div class="white-label-features">
+                    <h3>Flight Reservation System</h3>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Custom Branding</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Multi-currency Support</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Mobile Friendly</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>API Integration</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Offers & Vouchers</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Multi-language Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Highlights -->
+    <section class="product-highlights">
+        <div class="container">
+            <div class="section-header">
+                <h2>Product Highlights</h2>
+                <p>Discover the features that make our platform stand out</p>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile / User Friendly</h3>
+                    <p>Responsive design that works perfectly on all devices</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Multi Support</h3>
+                    <p>Comprehensive support across multiple channels</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Multi-currency Support</h3>
+                    <p>Accept payments in multiple currencies worldwide</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3>Offers & Vouchers</h3>
+                    <p>Create and manage promotional offers and discount codes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pricing Plans</h2>
+                <p>Choose the perfect plan for your business needs</p>
+            </div>
+            <div class="pricing-grid" id="pricing-plans">
+                <!-- Pricing plans will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us for any questions or support</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-name">Name *</label>
+                                <input type="text" id="contact-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email *</label>
+                                <input type="email" id="contact-email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-phone">Phone</label>
+                                <input type="tel" id="contact-phone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-country">Country</label>
+                                <input type="text" id="contact-country" name="country">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-state">State</label>
+                                <input type="text" id="contact-state" name="state">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-subject">Subject</label>
+                                <input type="text" id="contact-subject" name="subject">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message *</label>
+                            <textarea id="contact-message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Travel Street, City, State 12345</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@travelmanagement.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TravelPro</h3>
+                    <p>Your trusted partner for all travel needs. Book hotels, flights, and create unforgettable memories.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#hotel-booking">Hotel Booking</a></li>
+                        <li><a href="#flight-booking">Flight Booking</a></li>
+                        <li><a href="#white-label">White Label</a></li>
+                        <li><a href="#pricing">API Access</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Docs</a></li>
+                        <li><a href="#">Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TravelPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+
